@@ -1,0 +1,33 @@
+# Working notes / handoff — never commit (provenance-sensitive, private)
+HANDOFF.md
+NOTES.md
+SESSION_ADDENDUM*
+
+# Email drafts
+*email*draft*
+*draft*email*
+*.eml
+
+# Scratch run directory
+s14/
+
+# Run outputs and logs
+*.out
+*.err
+*.log
+
+# Compiled binaries and build artifacts (never commit)
+*.o
+*.obj
+*.exe
+*.app
+*.dSYM/
+a.out
+# extensionless binaries produced by the build/quickstart commands
+eg6x
+eg_cubic
+test_badedge
+v_eg6x
+v_cub
+v_s8
+v_tbe
