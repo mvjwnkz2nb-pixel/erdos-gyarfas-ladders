@@ -497,6 +497,7 @@ int main(int argc, char **argv) {
         if (!allDigits(argv[i])) usageDie(argv[0], "argument is not a number", argv[i]);
     K = atoi(argv[1]);
     if (K < 3) { printf("No counter example among P_k-free graphs\n"); return 0; }
+    if (K >= MAXN) usageDie(argv[0], "k must be below MAXN=128 (adjacency array bound)", argv[1]);
     auto t0 = std::chrono::high_resolution_clock::now();
     memset(adj, 0, sizeof(adj));
     ALLV = 0; for (int i = 0; i < MAXN; i++) ALLV |= BIT(i);

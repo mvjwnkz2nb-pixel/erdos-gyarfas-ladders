@@ -21,6 +21,13 @@
 
 #define main eg_unused_main
 #include "eg6x.cpp"
+static unsigned long long prand_state;
+static int prand() {
+    prand_state ^= prand_state << 13;
+    prand_state ^= prand_state >> 7;
+    prand_state ^= prand_state << 17;
+    return (int)((prand_state >> 33) & 0x3fffffff);
+}
 #undef main
 
 #include <cstdlib>
@@ -116,14 +123,14 @@ int main() {
     // ---- 5. randomized differential vs brute force, lengths 4/8/16.
     //         Every edge of every graph is checked, not a sample.
     printf("\n== 5. randomized differential vs brute force (4, 8, 16) ==\n");
-    srand(12345);
+    prand_state = 12345;
     int trials = 0, edgesChecked = 0;
     for (int t = 0; t < 400; t++) {
-        int n = 16 + rand() % 11;
+        int n = 16 + prand() % 11;
         clearG(); N = n;
-        int target = (n * 3) / 2 + rand() % n;        // ~ average degree 3-5
+        int target = (n * 3) / 2 + prand() % n;        // ~ average degree 3-5
         for (int e = 0; e < target; e++) {
-            int a = rand() % n, b = rand() % n;
+            int a = prand() % n, b = prand() % n;
             if (a != b) addE(a, b);
         }
         for (int u = 0; u < n; u++) {
