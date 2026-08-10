@@ -5,7 +5,7 @@ Computational verification extending Hegde, Sandeep & Shashank
 results: **(a)** the Erdős–Gyárfás P_k-free ladder is verified at **k = 14**, answering the
 k = 14 instance of the open question posed in that paper; **(b)** a **cubic ladder** (Δ ≤ 3)
 is carried through **k = 21**; and **(c)** their Theorem 2 line — forbidding only C4 and C8 —
-is extended from **P12 to P13**. All counters below are reproducible from the sources of
+is extended from **P12 to P14**. All counters below are reproducible from the sources of
 record committed here; the provenance chain (SHA-256 of every source file) is recorded at the
 end.
 
@@ -94,7 +94,7 @@ EXPLORES=511 SUBSETS=1930 MAXN=20
 | 20 | 185597884 | 552610107 | 67 |
 | 21 | 2689119426 | 7849538197 | 81 |
 
-### Strong form — C4/C8 only (k = 9 … 13)
+### Strong form — C4/C8 only (k = 9 … 14)
 
 Rungs k = 3 … 8 coincide with the main ladder above.
 
@@ -105,9 +105,14 @@ Rungs k = 3 … 8 coincide with the main ladder above.
 | 11 | 22821 | 198678 | 35 |
 | 12 | 247753 | 4532410 | 45 |
 | 13 | 6160617 | 229076510 | 57 |
+| 14 | 5329843087 | 1162184565435 | 83 |
 
-Rung 14 of the strong line is in progress and measured in the 10^12 subset-state range; no
-result is claimed for it.
+Rung 14 completed 2026-08-10: 1.162 x 10^12 subset states across a 3000-task depth-10
+sharded partition with exact-coverage aggregation (the 12->13->14 subset growth ratios are
+50.5x and 5073x). Verification posture: rungs 3-13 carry two-codebase and two-architecture
+confirmation as described above; rung 14 is to date a single-partition computation on one
+machine, with the sharded counter-sum mechanism verified count-exact against serial totals
+on this exact build at k=11 and k=13. Independent replication is invited.
 
 ## Verification
 
