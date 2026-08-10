@@ -4,7 +4,7 @@ Computational verification extending Hegde, Sandeep & Shashank
 ([arXiv:2410.22842](https://arxiv.org/abs/2410.22842)). This repository establishes three
 results: **(a)** the Erdős–Gyárfás P_k-free ladder is verified at **k = 14**, answering the
 k = 14 instance of the open question posed in that paper; **(b)** a **cubic ladder** (Δ ≤ 3)
-is carried through **k = 21**; and **(c)** their Theorem 2 line — forbidding only C4 and C8 —
+is carried through **k = 21**; and **(c)** their Theorem 2 line, forbidding only C4 and C8,
 is extended from **P12 to P14**. All counters below are reproducible from the sources of
 record committed here; the provenance chain (SHA-256 of every source file) is recorded at the
 end.
